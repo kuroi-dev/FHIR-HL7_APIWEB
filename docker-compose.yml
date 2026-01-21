@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  fhir-server:
+    build:
+      context: ./fhir-testing-server
+      dockerfile: Dockerfile
+    container_name: fhir-testing-server
+    ports:
+      - "8080:8080"
+    environment:
+      - SECRET_KEY=docker-fhir-secret-key-12345
+      - HOST=0.0.0.0
+      - PORT=8080
+      - DEBUG=False
+    networks:
+      - healthcare-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8080/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  hl7-processor:
+    build:
+      context: ./hl7-message-processor
+      dockerfile: Dockerfile
+    container_name: hl7-message-processor
+    ports:
+      - "8081:8081"
+    environment:
+      - SECRET_KEY=docker-hl7-secret-key-67890
+      - HOST=0.0.0.0
+      - PORT=8081
+      - DEBUG=False
+    networks:
+      - healthcare-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import requests; requests.get('http://localhost:8081/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  nginx:
+    image: nginx:alpine
+    container_name: healthcare-gateway
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - fhir-server
+      - hl7-processor
+    networks:
+      - healthcare-network
+    restart: unless-stopped
+
+networks:
+  healthcare-network:
+    driver: bridge
+    name: healthcare-protocols-network

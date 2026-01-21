@@ -1,0 +1,16 @@
+{
+  "name": "fhir-testing-server",
+  "version": "1.0.0",
+  "description": "FHIR R4 API Testing Server with OAuth 2.0 and SMART on FHIR",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py",
+    "test": "pytest tests/",
+    "dev": "python -m flask run --debug",
+    "docker-build": "docker build -t fhir-testing-server .",
+    "docker-run": "docker run -p 8080:8080 fhir-testing-server"
+  },
+  "keywords": ["FHIR", "healthcare", "API", "OAuth2", "SMART on FHIR"],
+  "author": "Healthcare Testing Team",
+  "license": "MIT"
+}

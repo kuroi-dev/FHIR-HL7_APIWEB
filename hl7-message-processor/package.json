@@ -1,0 +1,16 @@
+{
+  "name": "hl7-message-processor",
+  "version": "1.0.0",
+  "description": "HL7 v2.x Message Processor with OAuth 2.0 Security",
+  "main": "app.py",
+  "scripts": {
+    "start": "python app.py",
+    "test": "pytest tests/",
+    "dev": "python -m flask run --debug --port=8081",
+    "docker-build": "docker build -t hl7-message-processor .",
+    "docker-run": "docker run -p 8081:8081 hl7-message-processor"
+  },
+  "keywords": ["HL7", "healthcare", "messaging", "OAuth2", "security"],
+  "author": "Healthcare Testing Team",
+  "license": "MIT"
+}
