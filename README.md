@@ -1,38 +1,38 @@
-# Healthcare Protocols Testing Suite 🏥
+# Healthcare Protocols Testing Suite 
 
-Un conjunto completo de servidores de prueba para protocolos de salud **FHIR R4** y **HL7 v2.x** con autenticación **OAuth 2.0** y características de seguridad para el desarrollo y testing de aplicaciones de salud.
+Conjunto completo de servidores de prueba para protocolos de salud FHIR R4 y HL7 v2.x, con autenticación OAuth 2.0 y características de seguridad para el desarrollo y testing de aplicaciones de salud.
 
-## 🔍 Descripción General
+## Descripción General
 
 Este workspace contiene dos proyectos principales:
 
 1. **[FHIR Testing Server](./fhir-testing-server/)** - Servidor API REST FHIR R4 con SMART on FHIR
 2. **[HL7 Message Processor](./hl7-message-processor/)** - Procesador de mensajes HL7 v2.x con validación
 
-## ✨ Características
+## Características
 
 ### Seguridad
-- 🔐 **OAuth 2.0** con JWT tokens
-- 🛡️ **CORS** configurado
-- 🔒 **Rate limiting** con nginx
-- 🏥 **Consideraciones HIPAA** para datos de salud
-- 🔑 **Headers de seguridad** (HSTS, XSS Protection, etc.)
+- **OAuth 2.0** con JWT tokens
+- **CORS** configurado
+- **Rate limiting** con nginx
+- **Consideraciones HIPAA** para datos de salud
+- **Headers de seguridad** (HSTS, XSS Protection, etc.)
 
 ### FHIR R4 API
-- 👤 **Patient** resources (crear, leer, buscar)
-- 📈 **Observation** resources (signos vitales, laboratorios)
-- 📋 **CapabilityStatement** con metadatos del servidor
-- 🔍 **SMART on FHIR** OAuth discovery
-- ✅ **Validación** de recursos FHIR
+- **Patient** resources (crear, leer, buscar)
+- **Observation** resources (signos vitales, laboratorios)
+- **CapabilityStatement** con metadatos del servidor
+- **SMART on FHIR** OAuth discovery
+- **Validación** de recursos FHIR
 
 ### HL7 v2.x Processor
-- 📨 **Procesamiento** de mensajes ADT, ORU, y más
-- ✅ **Validación** de estructura de mensajes
-- 📋 **Almacenamiento** de mensajes procesados
-- 🔍 **Búsqueda** y filtrado de mensajes
-- 📈 **Estadísticas** de procesamiento
+- **Procesamiento** de mensajes ADT, ORU, y más
+- **Validación** de estructura de mensajes
+- **Almacenamiento** de mensajes procesados
+- **Búsqueda** y filtrado de mensajes
+- **Estadísticas** de procesamiento
 
-## 🚀 Inicio Rápido
+## Inicio Rápido
 
 ### Requisitos Previos
 - Python 3.11+
@@ -66,16 +66,16 @@ python app.py
 ### URLs de Acceso
 
 Con Docker Compose:
-- 🏠 **Gateway Nginx**: http://localhost
-- 📋 **Documentación**: http://localhost/docs
-- 🏥 **FHIR Metadata**: http://localhost/fhir/metadata
-- 📨 **HL7 Health**: http://localhost:8081/health
+- **Gateway Nginx**: http://localhost
+- **Documentación**: http://localhost/docs
+- **FHIR Metadata**: http://localhost/fhir/metadata
+- **HL7 Health**: http://localhost:8081/health
 
 Ejecución local:
-- 🏥 **FHIR Server**: http://localhost:8080
-- 📨 **HL7 Processor**: http://localhost:8081
+- **FHIR Server**: http://localhost:8080
+- **HL7 Processor**: http://localhost:8081
 
-## 📚 Guías de Uso
+## Guías de Uso
 
 ### 1. Autenticación OAuth 2.0
 
@@ -145,7 +145,7 @@ cd hl7-message-processor
 python test_client.py
 ```
 
-## 📁 Estructura del Proyecto
+## Estructura del Proyecto
 
 ```
 saludProtocols/
@@ -168,7 +168,7 @@ saludProtocols/
 └── README.md                  # Esta documentación
 ```
 
-## 🔧 Configuración
+## Configuración
 
 ### Variables de Entorno
 
@@ -190,11 +190,11 @@ CLIENT_SECRET=tu-client-secret
 PORT=8081
 ```
 
-## 🛡️ Seguridad
+## Seguridad
 
 ### Para Producción
 
-⚠️ **IMPORTANTE**: Antes de usar en producción:
+**IMPORTANTE**: Antes de usar en producción:
 
 1. **Cambiar claves secretas** en archivos `.env`
 2. **Configurar HTTPS** con certificados SSL
@@ -206,13 +206,13 @@ PORT=8081
 
 ### Consideraciones HIPAA
 
-- 🔒 **Encriptación** en tránsito y reposo
-- 📋 **Auditoría** de todos los accesos
-- 🔐 **Autenticación** fuerte (2FA recomendado)
-- 🚪 **Control de acceso** basado en roles
-- 📋 **Logs** de seguridad detallados
+- **Encriptación** en tránsito y reposo
+- **Auditoría** de todos los accesos
+- **Autenticación** fuerte (2FA recomendado)
+- **Control de acceso** basado en roles
+- **Logs** de seguridad detallados
 
-## 📈 Monitoring
+## Monitoring
 
 Endpoints de salud disponibles:
 
@@ -220,7 +220,7 @@ Endpoints de salud disponibles:
 - `GET /fhir/metadata` - Capacidades FHIR
 - Docker health checks configurados
 
-## 🌐 APIs Disponibles
+## APIs Disponibles
 
 ### FHIR R4 API
 | Endpoint | Método | Descripción |
@@ -242,7 +242,7 @@ Endpoints de salud disponibles:
 | `/hl7/messages` | GET | Listar mensajes procesados |
 | `/hl7/messages/{id}` | GET | Obtener mensaje específico |
 
-## 🐞 Resolución de Problemas
+## Resolución de Problemas
 
 ### Errores Comunes
 
@@ -262,7 +262,7 @@ docker-compose logs -f hl7-processor
 docker-compose logs -f
 ```
 
-## 🤝 Contribuir
+## Contribuir
 
 1. Fork el proyecto
 2. Crear rama feature (`git checkout -b feature/nueva-funcionalidad`)
@@ -270,19 +270,11 @@ docker-compose logs -f
 4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
 5. Crear Pull Request
 
-## 📜 Licencia
+## Licencia
 
 MIT License - ver archivo [LICENSE](LICENSE) para detalles.
 
-## 📞 Soporte
 
-Para soporte técnico:
-- 📞 Abrir issue en GitHub
-- 📧 Contactar al equipo de desarrollo
-- 📚 Revisar documentación adicional
-
----
-
-**⚡ Hecho con Flask, Docker y mucho ☕** 
+## Nota
 
 *Este proyecto es para testing y desarrollo. No usar en producción sin las debidas modificaciones de seguridad.*
